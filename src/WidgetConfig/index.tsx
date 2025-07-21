@@ -60,6 +60,16 @@ const WidgetConfig = ({
 						Edit
 					</button>
 				)}
+
+				{(
+					<button
+						onClick={() => {
+							leaf.detach();
+						}}
+					>
+						Close
+					</button>
+				)}
 			</div>
 		</div>
 	);
