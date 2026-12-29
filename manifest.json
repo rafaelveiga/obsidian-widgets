@@ -1,11 +1,10 @@
 {
 	"id": "widgets",
 	"name": "Widgets",
-	"version": "0.0.11",
+	"version": "0.0.12",
 	"minAppVersion": "0.15.0",
 	"description": "Add widgets to your notes like clock, countdown, and quotes.",
-	"author": "Rafael Veiga",
-	"authorUrl": "https://rafaelveiga.github.io/",
-	"fundingUrl": "https://ko-fi.com/rafaelveiga",
+	"author": "Prabal Saxena",
+	"authorUrl": "https://github.com/PrabalSaxena01",
 	"isDesktopOnly": false
 }
