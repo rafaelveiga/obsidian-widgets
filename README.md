@@ -1,5 +1,5 @@
-## ⚠️⚠️ Looking for a new maintainer
-Looking for a New Maintainer: I am stepping back from maintaining obsidian-widgets and looking to transfer full ownership of this plugin. If you're interested in taking it over, please comment on [this issue](https://github.com/rafaelveiga/obsidian-widgets/issues/65).
+## Maintainer
+Maintained by Prabal Saxena, following a transfer from Rafael Veiga in December 2026.
 
 ---
 
@@ -142,7 +142,7 @@ Obsidian Widgets also comes with a handy command on the command pallete (Ctrl+P)
 
 ## Suggestions
 
--   [Widget requests, bugs, new feature requests](https://github.com/rafaelveiga/obsidian-widgets/issues)
+-   [Widget requests, bugs, new feature requests](https://github.com/PrabalSaxena01/obsidian-widgets/issues)
 
 ## Support
 
