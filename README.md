@@ -38,7 +38,8 @@ Currently, the available widgets are:
 ````
 ```widgets
 type: clock
-format: "12hr" | "24hr"
+format: 12hr
+hideSeconds: false
 ```
 ````
 

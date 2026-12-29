@@ -3,43 +3,27 @@ import { moment } from "obsidian";
 import { WidgetType } from "src/types/Widgets";
 
 const Clock = ({ settings }: ClockProps) => {
-	const [time, setTime] = React.useState(moment().format("HH:mm:ss"));
-	const [date, setDate] = React.useState(
-		moment().format("dddd, MMMM DD, YYYY")
-	);
-	const [amPm, setAmPm] = React.useState(moment().format("A"));
+	const [now, setNow] = React.useState(() => moment());
 
 	React.useEffect(() => {
-		const clockInterval = setInterval(() => {
-			const hideSeconds = settings.hideSeconds
-				? settings.hideSeconds !== "false"
-				: false;
-			const timeFormat =
-				settings.format === "12hr"
-					? hideSeconds
-						? "hh:mm a"
-						: "hh:mm:ss a"
-					: hideSeconds
-					? "HH:mm"
-					: "HH:mm:ss";
-
-			setAmPm(moment().format("A"));
-			setTime(moment().format(timeFormat));
-			setDate(moment().format("dddd, MMMM DD, YYYY"));
-		}, 100);
-
-		() => {
-			clearInterval(clockInterval);
-		};
+		const interval = setInterval(() => setNow(moment()), 1000);
+		return () => clearInterval(interval);
 	}, []);
+
+	// Markdown settings retain quotes, unlike values from the widget picker.
+	const twelveHour = /^(["']?)12hr\1$/.test(settings.format);
+	const hideSeconds = /^(["']?)true\1$/.test(settings.hideSeconds ?? "");
+	const hours = twelveHour ? "hh" : "HH";
+	const time = now.format(hours + (hideSeconds ? ":mm" : ":mm:ss"));
+	const date = now.format("dddd, MMMM DD, YYYY");
 
 	return (
 		<div className="Clock_Face">
 			<div className="Clock_Divider" />
 			<div className="Clock__time-container">
 				<div className="Clock__time">{time}</div>
-				{settings.format === "12hr" && (
-					<div className="Clock__am-pm">{amPm}</div>
+				{twelveHour && (
+					<div className="Clock__am-pm">{now.format("A")}</div>
 				)}
 			</div>
 
