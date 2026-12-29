@@ -2,27 +2,13 @@ import React, { useEffect, useState } from "react";
 import { moment } from "obsidian";
 import { WidgetType } from "src/types/Widgets";
 import { Moment } from "moment";
+import { getCountdownParts } from "./units";
 
 const Countdown = ({
-	settings: { date, to, completedLabel, show },
+	settings: { date, to, completedLabel, show, unit },
 }: CountdownProps) => {
-	const [countdown, setCountdown] = useState<CountdownState>({
-		years: 0,
-		days: 0,
-		hours: 0,
-		minutes: 0,
-		seconds: 0,
-	});
+	const [remainingSeconds, setRemainingSeconds] = useState(0);
 	const [invalidDate, setInvalidDate] = useState<string | null>(null);
-
-	const showItems = show?.split(",").map((item) => item.trim()) || [];
-	const showState: CountdownShowState = {
-		years: show ? showItems.includes("years") : true,
-		days: show ? showItems.includes("days") : true,
-		hours: show ? showItems.includes("hours") : true,
-		minutes: show ? showItems.includes("minutes") : true,
-		seconds: show ? showItems.includes("seconds") : true,
-	};
 
 	useEffect(() => {
 		// Check if date is in the format +[number][s/m/h/d/y]
@@ -31,12 +17,12 @@ const Countdown = ({
 		let endTime: Moment;
 
 		if (dateMatch) {
-			const [, , value, unit] = dateMatch;
+			const [, , value, relativeUnit] = dateMatch;
 
 			const currentTime = moment();
 			endTime = currentTime.clone();
 
-			switch (unit) {
+			switch (relativeUnit) {
 				case "s":
 					endTime.add(parseInt(value), "seconds");
 					break;
@@ -62,7 +48,7 @@ const Countdown = ({
 			return;
 		}
 
-		const clockInterval = setInterval(() => {
+		const updateCountdown = () => {
 			const currentTime = moment();
 			const diffInSeconds = endTime.diff(currentTime, "seconds");
 
@@ -71,14 +57,11 @@ const Countdown = ({
 				return;
 			}
 
-			const years = Math.floor(diffInSeconds / 31536000);
-			const days = Math.floor((diffInSeconds % 31536000) / 86400);
-			const hours = Math.floor((diffInSeconds % 86400) / 3600);
-			const minutes = Math.floor((diffInSeconds % 3600) / 60);
-			const seconds = Math.floor(diffInSeconds % 60);
+			setRemainingSeconds(diffInSeconds);
+		};
 
-			setCountdown({ years, days, hours, minutes, seconds });
-		}, 1000);
+		updateCountdown();
+		const clockInterval = setInterval(updateCountdown, 1000);
 
 		return () => {
 			clearInterval(clockInterval);
@@ -98,39 +81,17 @@ const Countdown = ({
 		);
 	}
 
+	const parts = getCountdownParts(remainingSeconds, show, unit);
+
 	return (
 		<>
 			<div className="Countdown_Container">
-				{showState.years && (
-					<div className="Countdown_Item">
-						<h3>{countdown.years}</h3>
-						<small>years</small>
+				{parts.map(({ name, value }) => (
+					<div key={name} className="Countdown_Item">
+						<h3>{value}</h3>
+						<small>{name}</small>
 					</div>
-				)}
-				{showState.days && (
-					<div className="Countdown_Item">
-						<h3>{countdown.days}</h3>
-						<small>days</small>
-					</div>
-				)}
-				{showState.hours && (
-					<div className="Countdown_Item">
-						<h3>{countdown.hours}</h3>
-						<small>hours</small>
-					</div>
-				)}
-				{showState.minutes && (
-					<div className="Countdown_Item">
-						<h3>{countdown.minutes}</h3>
-						<small>minutes</small>
-					</div>
-				)}
-				{showState.seconds && (
-					<div className="Countdown_Item">
-						<h3>{countdown.seconds}</h3>
-						<small>seconds</small>
-					</div>
-				)}
+				))}
 			</div>
 			<div className="Countdown_To">{to}</div>
 		</>
@@ -145,24 +106,9 @@ export interface CountdownSettings {
 	to: string;
 	completedLabel: string;
 	show?: string;
+	unit?: string;
 }
 
 interface CountdownProps {
 	settings: CountdownSettings;
-}
-
-interface CountdownState {
-	years: number;
-	days: number;
-	hours: number;
-	minutes: number;
-	seconds: number;
-}
-
-interface CountdownShowState {
-	years: boolean;
-	days: boolean;
-	hours: boolean;
-	minutes: boolean;
-	seconds: boolean;
 }

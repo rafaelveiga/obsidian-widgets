@@ -5,6 +5,7 @@ import { QuoteSettings } from "src/Quote";
 import { CounterSettings } from "src/Counter";
 import { ClockSettings } from "src/Clock";
 import { CountdownSettings } from "src/Countdown";
+import { countdownUnits } from "src/Countdown/units";
 import { WidgetType } from "src/types/Widgets";
 
 const Config = ({ setState, state }: IConfigProps) => {
@@ -178,6 +179,29 @@ const Config = ({ setState, state }: IConfigProps) => {
 								});
 							}}
 						/>
+					</div>
+
+					<div className="WidgetConfig__input-group">
+						<label>
+							Countdown unit
+							<br />
+							<select
+								value={(state as CountdownSettings).unit ?? ""}
+								onChange={(ev) => {
+									setState({
+										...state,
+										unit: ev.target.value || undefined,
+									});
+								}}
+							>
+								<option value="">Breakdown</option>
+								{countdownUnits.map(({ name }) => (
+									<option key={name} value={name}>
+										Total {name}
+									</option>
+								))}
+							</select>
+						</label>
 					</div>
 
 					<div className="WidgetConfig__input-group">

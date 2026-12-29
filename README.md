@@ -75,7 +75,9 @@ author: Lorem Ipsum
 
 `date`: Accepts either the standard format `YYYY-MM-DD HH:MM:SS` or relative time expressions such as `+Ns` (seconds), `+Nm` (minutes), `+Nh` (hours), and `+Nd` (days), where `N` is a numerical value.
 
-`show`: Controls what is showed on the countdown. Accepts a list of words that can be "years", "days", "hours", "minutes", "seconds". The list must be comma-divided. e.g.: `show: years, hours, minutes`. Defaults to showing all (optional)
+`show`: Choose which parts of the countdown to display, separated by commas (for example, `show: days, hours, minutes`). Defaults to all parts.
+
+`unit`: Display the total time remaining in `years`, `days`, `hours`, `minutes`, or `seconds`, rounded down. For example, with 3 days and 13 hours left, `unit: hours` shows 85 hours and `show: hours` shows 13 hours. A valid `unit` takes precedence over `show`. The countdown uses 365 days per year. In Widget View, select **Countdown unit** to switch between a breakdown and a total.
 
 `to`: Description of the countdown (optional)
 
